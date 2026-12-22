@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Cross-species transfer of antimycobacterial activity models: Mycobacterium tuberculosis to Mycobacterium abscessus"
+authors:
+  - family-names: Rakhine
+    given-names: Nea Jaw
+version: 1.0.0
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/neajaw/mtb-mab-transfer"
+keywords:
+  - cheminformatics
+  - applicability domain
+  - drug repurposing
+  - Mycobacterium abscessus
+  - machine learning
+  - out-of-distribution generalization
