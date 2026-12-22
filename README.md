@@ -101,6 +101,8 @@ jupyter notebook notebooks/
 The *M. tuberculosis* download is >56,000 records from CHEMBL360 alone. The notebook uses
 the published compilation from [gu-yaowen/Anti-TB](https://github.com/gu-yaowen/Anti-TB)
 instead, with labels re-derived as described above.
+That compilation is not redistributed here, so on a fresh clone the notebook falls back
+to the committed `data/mtb_clean_5uM.csv`, which is the output of the same cleaning step.
 
 ## Limitations
 

@@ -6,7 +6,7 @@ clone. To regenerate them from ChEMBL instead, use `src/data.py` and `src/clean.
 | File | What it is | How to get it |
 | --- | --- | --- |
 | `mab_raw.csv` | ChEMBL activity records for *M. abscessus* | `python -m src.data abscessus` |
-| `mtb_published.csv` | ChEMBL *M. tuberculosis* compilation | clone `gu-yaowen/Anti-TB`, use `dataset/ChEMBL_dataset.csv` |
+| `mtb_published.csv` | ChEMBL *M. tuberculosis* compilation (not redistributed; the notebook falls back to `mtb_clean_5uM.csv` when it is absent) | clone `gu-yaowen/Anti-TB`, use `dataset/ChEMBL_dataset.csv` |
 | `mab_clean_5uM.csv` | Cleaned, labelled at 5 uM | `src.clean.clean_censored` |
 | `mtb_clean_5uM.csv` | Cleaned, labelled at 5 uM | `src.clean.clean_pmic` |
 | `FDA_library.csv` | Screened approved-drug library (zinc_id, smiles) | supplied with the docking study |
