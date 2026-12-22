@@ -1,5 +1,7 @@
 # Cross-species transfer of antimycobacterial activity models
 
+[![CI](https://github.com/neajaw/mtb-mab-transfer/actions/workflows/ci.yml/badge.svg)](https://github.com/neajaw/mtb-mab-transfer/actions/workflows/ci.yml)
+
 A machine-learning model trained on *Mycobacterium tuberculosis* activity data predicts
 *Mycobacterium abscessus* activity at **AUC 0.789** across diverse chemical space — and
 **cannot be applied to an FDA-approved drug library at all**, because 72% of that library
@@ -82,6 +84,7 @@ src/clean.py      standardisation, unit conversion, labelling
 src/features.py   Morgan fingerprints, Tanimoto applicability domain
 src/splits.py     Bemis-Murcko scaffold splitting
 src/evaluate.py   metrics, bootstrap CIs, campaign-stratified AUC
+tests/            labelling regression tests (pytest)
 notebooks/        end-to-end walkthrough
 data/             ChEMBL records, cleaned sets, docking results (see data/README.md)
 ```
