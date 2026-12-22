@@ -108,6 +108,18 @@ campaign-level conclusions rest on four campaigns with usable class balance. The
 0.3–0.4 inversion is reported as an observation; the proposed explanation — anti-TB
 chemotypes that *M. abscessus* resists — is consistent with the data but not established
 by it.
+## Reproducibility
+
+Figures in this README were produced on Google Colab in December 2026. Exact
+values depend on RDKit and scikit-learn versions: fingerprint generation and
+Random Forest internals vary slightly between releases even with a fixed seed.
+Rerunning on a different stack reproduced the headline transfer result as
+AUC 0.801 (95% CI [0.755, 0.846]) against the 0.789 [0.739, 0.836] reported
+here — well within each other's intervals, with no conclusion affected.
+
+To pin the environment, record your versions:
+
+    python -c "import rdkit, sklearn; print(rdkit.__version__, sklearn.__version__)"
 
 ## Data sources
 
