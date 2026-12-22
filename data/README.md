@@ -1,7 +1,7 @@
 # Data
 
-Raw and cleaned files are not committed (see `.gitignore`); regenerate them with
-`src/data.py` and `src/clean.py`, or place them here manually.
+The cleaned and source files below are committed, so the notebook runs on a fresh
+clone. To regenerate them from ChEMBL instead, use `src/data.py` and `src/clean.py`.
 
 | File | What it is | How to get it |
 | --- | --- | --- |

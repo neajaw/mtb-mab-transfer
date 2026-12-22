@@ -83,7 +83,7 @@ src/features.py   Morgan fingerprints, Tanimoto applicability domain
 src/splits.py     Bemis-Murcko scaffold splitting
 src/evaluate.py   metrics, bootstrap CIs, campaign-stratified AUC
 notebooks/        end-to-end walkthrough
-data/             not committed; see data/README.md
+data/             ChEMBL records, cleaned sets, docking results (see data/README.md)
 ```
 
 ## Reproducing
@@ -126,3 +126,9 @@ To pin the environment, record your versions:
 ChEMBL (CC BY-SA 3.0). *M. tuberculosis* compilation redistributed from
 [gu-yaowen/Anti-TB](https://github.com/gu-yaowen/Anti-TB). Docking results and screening
 library are from a companion structure-based study of *M. abscessus* TrmD (PDB 6QRB).
+
+## License
+
+Code is MIT (see `LICENSE`). Data in `data/` derives from ChEMBL and is CC BY-SA 3.0;
+the *M. tuberculosis* compilation is redistributed from
+[gu-yaowen/Anti-TB](https://github.com/gu-yaowen/Anti-TB) under that project's terms.
