@@ -1,0 +1,6 @@
+quantity,value,ci_low,ci_high,n
+Mtb -> Mab disjoint AUC,0.801,0.755,0.846,523
+within-document stratified AUC,0.605,0.496,0.693,735
+docked mean prob_active (in domain),0.29,,,82
+library mean prob_active (in domain),0.274,,,765
+"Spearman rho, docking vs predicted",-0.053,,,82

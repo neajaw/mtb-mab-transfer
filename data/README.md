@@ -12,5 +12,8 @@ clone. To regenerate them from ChEMBL instead, use `src/data.py` and `src/clean.
 | `FDA_library.csv` | Screened approved-drug library (zinc_id, smiles) | supplied with the docking study |
 | `6QRB_combined_docking_all_runs.csv` | Consensus docking results | supplied with the docking study |
 
-ChEMBL data is released under CC BY-SA 3.0. The *M. tuberculosis* compilation is
-redistributed from https://github.com/gu-yaowen/Anti-TB under that project's terms.
+ChEMBL data is released under CC BY-SA 3.0. The *M. tuberculosis* compilation itself
+is **not** redistributed here: `mtb_published.csv` is absent from this repository and
+must be obtained from https://github.com/gu-yaowen/Anti-TB under that project's terms.
+What is committed is `mtb_clean_5uM.csv`, the output of `src.clean.clean_pmic` applied
+to that compilation, i.e. a derived dataset of structures and binary labels.

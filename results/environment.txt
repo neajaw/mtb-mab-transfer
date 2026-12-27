@@ -1,0 +1,8 @@
+# Environment for the committed results in this folder
+
+python 3.13.18
+rdkit 2026.09.3
+scikit-learn 1.9.1
+numpy 2.5.3
+pandas 3.0.5
+scipy 1.18.1

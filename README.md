@@ -41,8 +41,12 @@ Performance on the disjoint set by Tanimoto similarity to the nearest training c
 | 0.4–0.6 | 235 | 7% | 0.767 | [0.664, 0.856] |
 | > 0.6 | 165 | 32% | 0.839 | [0.774, 0.897] |
 
-The 0.3–0.4 inversion is not noise — the whole interval lies below 0.5 — and it spans at
-least five independent source documents, so it is not a single-assay artefact.
+The 0.3–0.4 band is the worst of the four and spans at least five independent source
+documents, so it is not a single-assay artefact. How strongly it inverts is
+stack-dependent: on the Colab run of record the whole 95% interval lies below 0.5, while
+a rerun on a newer RDKit and scikit-learn puts it at 0.464 [0.320, 0.606], straddling
+chance (`results/similarity_bands.csv`). What is robust is that the band performs no
+better than chance and worse than the bands on either side of it.
 
 ### No demonstrable within-series signal
 
@@ -87,6 +91,7 @@ src/evaluate.py   metrics, bootstrap CIs, campaign-stratified AUC
 tests/            labelling regression tests (pytest)
 notebooks/        end-to-end walkthrough
 data/             ChEMBL records, cleaned sets, docking results (see data/README.md)
+results/          metrics exported by the notebook (see results/README.md)
 ```
 
 ## Reproducing
@@ -115,25 +120,31 @@ chemotypes that *M. abscessus* resists — is consistent with the data but not e
 by it.
 ## Reproducibility
 
-Figures in this README were produced on Google Colab in December 2026. Exact
+The results in this README were produced on Google Colab in December 2026. Exact
 values depend on RDKit and scikit-learn versions: fingerprint generation and
 Random Forest internals vary slightly between releases even with a fixed seed.
 Rerunning on a different stack reproduced the headline transfer result as
 AUC 0.801 (95% CI [0.755, 0.846]) against the 0.789 [0.739, 0.836] reported
 here — well within each other's intervals, with no conclusion affected.
 
-To pin the environment, record your versions:
+The rerun's own output is committed under `results/`, with the versions that produced
+it in `results/environment.txt` and a table of the differences in `results/README.md`.
+To pin your own environment, record your versions:
 
     python -c "import rdkit, sklearn; print(rdkit.__version__, sklearn.__version__)"
 
 ## Data sources
 
-ChEMBL (CC BY-SA 3.0). *M. tuberculosis* compilation redistributed from
-[gu-yaowen/Anti-TB](https://github.com/gu-yaowen/Anti-TB). Docking results and screening
-library are from a companion structure-based study of *M. abscessus* TrmD (PDB 6QRB).
+ChEMBL (CC BY-SA 3.0). The *M. tuberculosis* compilation is **not** redistributed here;
+obtain it from [gu-yaowen/Anti-TB](https://github.com/gu-yaowen/Anti-TB). The committed
+`data/mtb_clean_5uM.csv` is a derived dataset produced from it by `src.clean.clean_pmic`.
+Docking results and screening library are from a companion structure-based study of
+*M. abscessus* TrmD (PDB 6QRB).
 
 ## License
 
-Code is MIT (see `LICENSE`). Data in `data/` derives from ChEMBL and is CC BY-SA 3.0;
-the *M. tuberculosis* compilation is redistributed from
-[gu-yaowen/Anti-TB](https://github.com/gu-yaowen/Anti-TB) under that project's terms.
+Code is MIT (see `LICENSE`). Data in `data/` derives from ChEMBL and is CC BY-SA 3.0.
+The *M. tuberculosis* compilation from
+[gu-yaowen/Anti-TB](https://github.com/gu-yaowen/Anti-TB) is not redistributed here;
+`data/mtb_clean_5uM.csv` is derived from it and is shared on the same CC BY-SA 3.0 terms
+as the underlying ChEMBL records.

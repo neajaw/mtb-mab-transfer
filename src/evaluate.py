@@ -13,6 +13,12 @@ from sklearn.metrics import (
 )
 
 
+#: Every :func:`evaluate` call appends its metrics here, so a run can export a
+#: tidy table of results without recomputing anything. Clear it with
+#: ``RECORDS.clear()`` when re-running cells.
+RECORDS: list[dict] = []
+
+
 def make_model(seed: int = 0) -> RandomForestClassifier:
     return RandomForestClassifier(
         n_estimators=300, n_jobs=-1, random_state=seed, class_weight="balanced"
@@ -30,12 +36,20 @@ def evaluate(X_train, y_train, X_test, y_test, name: str):
     model = make_model().fit(X_train, y_train)
     proba = model.predict_proba(X_test)[:, 1]
     pred = (proba >= 0.5).astype(int)
+    row = {
+        "split": name.strip(),
+        "auc": round(float(roc_auc_score(y_test, proba)), 3),
+        "auprc": round(float(average_precision_score(y_test, proba)), 3),
+        "mcc": round(float(matthews_corrcoef(y_test, pred)), 3),
+        "balanced_accuracy": round(float(balanced_accuracy_score(y_test, pred)), 3),
+        "n_test": int(len(y_test)),
+        "active_fraction": round(float(y_test.mean()), 3),
+    }
+    RECORDS.append(row)
     print(
-        f"{name}  AUC {roc_auc_score(y_test, proba):.3f} | "
-        f"AUPRC {average_precision_score(y_test, proba):.3f} | "
-        f"MCC {matthews_corrcoef(y_test, pred):.3f} | "
-        f"BA {balanced_accuracy_score(y_test, pred):.3f} | "
-        f"n={len(y_test)}, {y_test.mean():.0%} active"
+        f"{name}  AUC {row['auc']:.3f} | AUPRC {row['auprc']:.3f} | "
+        f"MCC {row['mcc']:.3f} | BA {row['balanced_accuracy']:.3f} | "
+        f"n={row['n_test']}, {y_test.mean():.0%} active"
     )
     return model
 

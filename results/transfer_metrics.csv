@@ -1,0 +1,5 @@
+split,auc,auprc,mcc,balanced_accuracy,n_test,active_fraction
+Mtb random,0.887,0.796,0.592,0.8,3280,0.299
+Mtb scaffold,0.799,0.654,0.445,0.718,3280,0.281
+Mtb -> Mab all,0.808,0.555,0.432,0.737,691,0.23
+Mtb -> Mab disjoint,0.801,0.484,0.369,0.702,523,0.184
